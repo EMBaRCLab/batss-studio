@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.5.3](https://github.com/EMBaRCLab/batss-studio/compare/v6.5.2...v6.5.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** ship Electron 45 and updated dependencies ([074deac](https://github.com/EMBaRCLab/batss-studio/commit/074deacf855d4d551a2b75d64072e418a33c9882))
+* **deps:** ship Electron 45 and updated dependencies ([e4ea9ff](https://github.com/EMBaRCLab/batss-studio/commit/e4ea9fff4af533b413e5a2cedf16212d383d314b))
+
 ## [6.5.2](https://github.com/EMBaRCLab/batss-studio/compare/v6.5.1...v6.5.2) (2026-12-08)
 
 
