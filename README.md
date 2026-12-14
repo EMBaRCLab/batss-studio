@@ -43,6 +43,7 @@
   - [CI/CD](#cicd)
     - [Checks](#checks)
     - [Automatic Versioning](#automatic-versioning)
+    - [Dependency Updates](#dependency-updates)
     - [Multi-Platform Releases](#multi-platform-releases)
     - [Release Security](#release-security)
   - [Contributing](#contributing)
@@ -359,6 +360,14 @@ Examples:
 
 Conventional commits [cheatsheet](https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13)
 
+### Dependency Updates
+
+Dependabot (`.github/dependabot.yml`) opens update PRs: one a week for npm packages and one a month for the pinned GitHub Actions, with minor and patch updates grouped together and each major update in its own PR. It waits seven days after a new version is published before offering it, so a hijacked or broken release is usually pulled first. Security fixes come as soon as an advisory is published.
+
+Update PRs are titled `build(deps): ...`, so merging one doesn't trigger a release: the update reaches users with the next `fix:` or `feat:`. Electron and React are dev dependencies but ship inside the app, so for an update users need sooner, such as an Electron security fix, change the PR title to `fix(deps): ...` and use **Squash and merge** so release-please opens a release PR.
+
+Merge an update PR once its `check` passes; try the app first for a major update or an Electron update.
+
 ### Multi-Platform Releases
 
 On every merged release PR, GitHub Actions builds and uploads:
@@ -402,7 +411,7 @@ To update a pinned action, look up the commit for the new release tag and replac
 gh api repos/softprops/action-gh-release/commits/v2.6.3 -q .sha
 ```
 
-Dependabot's `github-actions` ecosystem can automate this (it bumps the SHA and the comment together in a PR) if it's set up for this repository.
+Dependabot does this once a month, in a PR that updates the SHA and the comment together (see [Dependency Updates](#dependency-updates)).
 
 **Electron fuses.** `electron-builder.yml` sets `electronFuses` so a packaged BATSS Studio can't be used to run other code: `runAsNode`, `NODE_OPTIONS` and `--inspect` are disabled, the app only loads from its own `app.asar`, and on macOS and Windows a modified `app.asar` won't load.
 

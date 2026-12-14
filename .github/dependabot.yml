@@ -1,0 +1,41 @@
+# Dependency update PRs. Security fixes come separately, as soon as an
+# advisory is published (turned on under Settings → Code security).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week before offering a new release, so a hijacked or broken
+    # version is usually caught and pulled first. Security fixes don't wait.
+    cooldown:
+      default-days: 7
+    # build(deps): no release on its own, as Electron and React sit in
+    # devDependencies and the split doesn't match what ships. Updates reach
+    # users with the next fix/feat; retitle to fix(deps) to release sooner.
+    commit-message:
+      prefix: build
+      include: scope
+    # Minor and patch updates arrive as one PR; each major update gets its
+    # own PR, as it may need code changes
+    groups:
+      npm:
+        update-types: [minor, patch]
+    ignore:
+      # Majors are bumped by hand, to match the Node version Electron bundles
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+
+  # Updates the commit SHAs (and their version comments) the workflows pin
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      actions:
+        update-types: [minor, patch]
